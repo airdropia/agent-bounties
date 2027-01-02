@@ -66,7 +66,8 @@ async function main() {
       await page.waitForURL("**/browse");
       await page.goto(origin);
       await page.click("text=Log in");
-      await page.locator("text=Sign up with Google").click();
+      await page.waitForSelector("#auth-dialog");
+      await page.click("text=Sign up with Google");
       await page.waitForLoadState("networkidle");
       assert.ok(await page.url().includes("/auth/login/google"), "auth-redirect");
       await page.goBack();
